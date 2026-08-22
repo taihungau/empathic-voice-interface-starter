@@ -5,9 +5,14 @@ import { Moon, Sun } from "lucide-react";
 import Github from "./logos/GitHub";
 import pkg from "@/package.json";
 import { useTheme } from "next-themes";
+import { usePathname } from "next/navigation";
 
 export const Nav = () => {
   const { theme, setTheme } = useTheme();
+  const pathname = usePathname();
+
+  // The /gram app ships its own navigation chrome.
+  if (pathname?.startsWith("/gram")) return null;
 
   return (
     <div

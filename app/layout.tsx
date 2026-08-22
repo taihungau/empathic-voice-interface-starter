@@ -18,7 +18,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    // next-themes writes the theme class/style onto <html> before React hydrates.
+    <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
           GeistSans.variable,
